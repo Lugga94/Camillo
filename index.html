@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camillo — Meilensteine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --terra: #c17f3e;
+  --terra-dark: #8b5a20;
+  --olive: #6b7c3e;
+  --olive-light: #eef2e6;
+  --sky-med: #7baec9;
+  --sky-pale: #d4e8f5;
+  --cream: #fdf8f0;
+  --warm-white: #faf5eb;
+  --sand: #e8dcc8;
+  --stone: #c4b49a;
+  --deep-brown: #3a2a18;
+  --text: #4a3520;
+  --muted: #8a7560;
+  --sage: #6b8c52;
+  --rust: #b5622a;
+  --blush: #f5e8d8;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HERO WITH SVG LANDSCAPE ── */
+.hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2.5rem;
+}
+
+.hero-landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(30,55,90,0.15) 0%, rgba(20,40,70,0.45) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.hero-tag {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(253,240,210,0.8);
+  margin-bottom: 0.6rem;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 400;
+  color: #fdf8f0;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: #f5d9a0;
+}
+
+.hero-born {
+  font-size: 12px;
+  color: rgba(253,240,210,0.65);
+  letter-spacing: 0.12em;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* ── AGE BANNER ── */
+.now-banner {
+  background: var(--deep-brown);
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.now-banner .age-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.3rem;
+}
+
+.now-banner .age-display {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #f5d9a0;
+  line-height: 1.1;
+}
+
+.now-banner .milestone-now {
+  margin-top: 0.5rem;
+  font-size: 13.5px;
+  color: rgba(253,240,210,0.8);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.55;
+}
+
+/* ── MAIN ── */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 5rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--deep-brown);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--sand);
+}
+
+/* ── LEGEND ── */
+.legend {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  font-size: 12px;
+  color: var(--muted);
+  align-items: center;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── TIMELINE ── */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 8px; bottom: 8px;
+  width: 1.5px;
+  background: linear-gradient(to bottom, var(--terra), var(--sand));
+}
+
+.milestone {
+  position: relative;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 0.4s ease forwards;
+}
+
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+.milestone-dot {
+  position: absolute;
+  left: -2rem; top: 0.7rem;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--warm-white);
+  border: 2px solid var(--terra);
+  z-index: 1;
+}
+
+.milestone.past .milestone-dot { background: var(--sage); border-color: var(--sage); }
+.milestone.current .milestone-dot {
+  background: var(--rust); border-color: var(--rust);
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 4px rgba(181,98,42,0.2); }
+  50%      { box-shadow: 0 0 0 8px rgba(181,98,42,0.08); }
+}
+
+.milestone-card {
+  background: var(--warm-white);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--sand);
+}
+
+.milestone.past .milestone-card   { background: var(--olive-light); border-color: rgba(107,140,82,0.25); }
+.milestone.current .milestone-card { background: var(--blush); border-color: rgba(181,98,42,0.4); border-width: 1.5px; }
+.milestone.future .milestone-card  { opacity: 0.72; }
+
+.milestone-header {
+  display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem;
+}
+
+.milestone-age {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 2px 9px; border-radius: 20px; white-space: nowrap;
+}
+.past    .milestone-age { background: rgba(107,140,82,0.18); color: #3d5a25; }
+.current .milestone-age { background: rgba(181,98,42,0.15);  color: var(--rust); }
+.future  .milestone-age { background: var(--sand); color: var(--muted); }
+
+.milestone-status {
+  font-size: 11px; color: var(--muted); font-style: italic;
+}
+.current .milestone-status { color: var(--rust); font-style: normal; font-weight: 500; }
+
+.milestone-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 600;
+  color: var(--deep-brown); margin-bottom: 0.3rem;
+}
+
+.milestone-desc {
+  font-size: 13.5px; color: var(--text); line-height: 1.65;
+}
+
+.milestone-tags {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.6rem;
+}
+
+.tag {
+  font-size: 10.5px; padding: 2px 9px; border-radius: 20px;
+  background: var(--sand); color: var(--muted);
+  border: 1px solid var(--stone);
+}
+.tag.motorik  { background: #e8f0f5; color: #3a6070; border-color: rgba(123,174,201,0.4); }
+.tag.sinne    { background: #fdf0e0; color: #7a4a18; border-color: rgba(193,127,62,0.3); }
+.tag.sozial   { background: var(--olive-light); color: #3d5a25; border-color: rgba(107,140,82,0.3); }
+.tag.sprache  { background: #f3eef8; color: #5a3580; border-color: rgba(160,130,200,0.3); }
+.tag.kognitiv { background: #fdf6e0; color: #7a5c10; border-color: rgba(200,175,80,0.3); }
+
+/* ── FOOTER ── */
+.footer-note {
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--warm-white);
+  border-radius: 10px;
+  border: 1px solid var(--sand);
+  font-size: 13px; color: var(--muted); line-height: 1.7;
+  text-align: center;
+}
+.footer-note strong { color: var(--text); font-weight: 500; }
+
+.footer-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--terra-dark);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .hero { min-height: 280px; }
+  .now-banner { padding: 1.25rem 1rem; }
+  .timeline { padding-left: 1.75rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO WITH HAND-CRAFTED SVG LANDSCAPE -->
+<div class="hero">
+  <svg class="hero-landscape" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- SKY gradient layers -->
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#4a7fae"/>
+        <stop offset="55%"  stop-color="#8ab8d4"/>
+        <stop offset="100%" stop-color="#c8dfe8"/>
+      </linearGradient>
+      <linearGradient id="sunGlow" cx="50%" cy="50%" r="50%" fx="50%" fy="50%" gradientUnits="objectBoundingBox">
+        <stop offset="0%"  stop-color="#ffe090" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#ffe090" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="sunG" cx="78%" cy="22%" r="18%">
+        <stop offset="0%"  stop-color="#fff5c0" stop-opacity="0.9"/>
+        <stop offset="40%" stop-color="#ffd070" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#ffd070" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7a9e5a"/>
+        <stop offset="100%" stop-color="#5a7a3a"/>
+      </linearGradient>
+      <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8aac5e"/>
+        <stop offset="100%" stop-color="#6a8c46"/>
+      </linearGradient>
+      <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a0b870"/>
+        <stop offset="100%" stop-color="#7a9a50"/>
+      </linearGradient>
+      <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c8a86a"/>
+        <stop offset="100%" stop-color="#a08040"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Sky -->
+    <rect width="1200" height="340" fill="url(#skyGrad)"/>
+
+    <!-- Sun glow -->
+    <ellipse cx="940" cy="75" rx="130" ry="90" fill="url(#sunG)"/>
+    <!-- Sun disc -->
+    <circle cx="940" cy="68" r="28" fill="#fff5c0" opacity="0.92"/>
+    <circle cx="940" cy="68" r="20" fill="#ffe080" opacity="0.85"/>
+
+    <!-- Wispy clouds -->
+    <ellipse cx="200" cy="55" rx="90" ry="18" fill="white" opacity="0.25"/>
+    <ellipse cx="260" cy="48" rx="60" ry="14" fill="white" opacity="0.2"/>
+    <ellipse cx="500" cy="70" rx="70" ry="13" fill="white" opacity="0.18"/>
+    <ellipse cx="560" cy="62" rx="45" ry="11" fill="white" opacity="0.15"/>
+    <ellipse cx="100" cy="80" rx="50" ry="10" fill="white" opacity="0.12"/>
+
+    <!-- Distant mountains / far hills -->
+    <path d="M0,190 Q80,130 180,155 Q280,130 360,160 Q440,135 520,158 Q600,130 680,155 Q760,130 840,148 Q920,128 1000,150 Q1080,132 1200,148 L1200,220 L0,220 Z" fill="#9ab870" opacity="0.55"/>
+
+    <!-- Background hill row -->
+    <path d="M0,210 Q100,170 220,185 Q340,165 460,180 Q560,165 680,178 Q780,162 900,175 Q1020,162 1200,172 L1200,240 L0,240 Z" fill="url(#hillBack)" opacity="0.8"/>
+
+    <!-- Mid hills -->
+    <path d="M0,235 Q80,200 180,215 Q280,198 400,212 Q500,196 620,210 Q720,195 840,208 Q960,194 1080,205 L1200,210 L1200,270 L0,270 Z" fill="url(#hillMid)"/>
+
+    <!-- Olive grove dots — background -->
+    <g opacity="0.6">
+      <!-- Small rounded olive trees in distance -->
+      <ellipse cx="130" cy="215" rx="14" ry="9" fill="#5a7832"/>
+      <rect x="137" y="215" width="4" height="10" fill="#4a6025" rx="1"/>
+      <ellipse cx="165" cy="218" rx="11" ry="7" fill="#638a35"/>
+      <rect x="170" y="218" width="3" height="8" fill="#4a6025" rx="1"/>
+      <ellipse cx="300" cy="212" rx="13" ry="8" fill="#5a7832"/>
+      <rect x="307" y="212" width="4" height="10" fill="#4a6025" rx="1"/>
+      <ellipse cx="480" cy="210" rx="12" ry="7" fill="#638a35"/>
+      <rect x="486" y="210" width="3" height="9" fill="#4a6025" rx="1"/>
+      <ellipse cx="680" cy="208" rx="15" ry="9" fill="#5a7832"/>
+      <rect x="688" y="208" width="4" height="10" fill="#4a6025" rx="1"/>
+      <ellipse cx="850" cy="210" rx="11" ry="7" fill="#638a35"/>
+      <rect x="855" y="210" width="3" height="8" fill="#4a6025" rx="1"/>
+      <ellipse cx="1050" cy="206" rx="13" ry="8" fill="#5a7832"/>
+      <rect x="1057" y="206" width="4" height="10" fill="#4a6025" rx="1"/>
+    </g>
+
+    <!-- CYPRESS TREES — background row, slim and tall -->
+    <g fill="#3a5a28" opacity="0.75">
+      <!-- Cypress: narrow pointed ellipse on a thin trunk -->
+      <!-- cx=90 -->
+      <ellipse cx="90" cy="188" rx="7" ry="30" fill="#3d6030"/>
+      <rect x="88" y="218" width="4" height="12" fill="#2e4820" rx="1"/>
+      <!-- cx=110 -->
+      <ellipse cx="112" cy="192" rx="6" ry="24" fill="#3d6030"/>
+      <rect x="110" y="216" width="3" height="10" fill="#2e4820" rx="1"/>
+      <!-- cx=240 -->
+      <ellipse cx="248" cy="186" rx="7" ry="32" fill="#3d6030"/>
+      <rect x="246" y="218" width="4" height="13" fill="#2e4820" rx="1"/>
+      <!-- cx=265 -->
+      <ellipse cx="268" cy="190" rx="5" ry="25" fill="#3d6030"/>
+      <rect x="266" y="215" width="3" height="11" fill="#2e4820" rx="1"/>
+      <!-- cx=560 -->
+      <ellipse cx="565" cy="185" rx="7" ry="30" fill="#3d6030"/>
+      <rect x="563" y="215" width="4" height="12" fill="#2e4820" rx="1"/>
+      <!-- cx=755 -->
+      <ellipse cx="758" cy="188" rx="6" ry="28" fill="#3d6030"/>
+      <rect x="756" y="216" width="4" height="12" fill="#2e4820" rx="1"/>
+      <!-- cx=778 -->
+      <ellipse cx="780" cy="192" rx="5" ry="22" fill="#3d6030"/>
+      <rect x="778" y="214" width="3" height="10" fill="#2e4820" rx="1"/>
+      <!-- cx=1100 -->
+      <ellipse cx="1102" cy="186" rx="7" ry="31" fill="#3d6030"/>
+      <rect x="1100" y="217" width="4" height="12" fill="#2e4820" rx="1"/>
+      <!-- cx=1125 -->
+      <ellipse cx="1127" cy="190" rx="5" ry="24" fill="#3d6030"/>
+      <rect x="1125" y="214" width="3" height="11" fill="#2e4820" rx="1"/>
+    </g>
+
+    <!-- Farmhouse silhouette -->
+    <g opacity="0.65">
+      <rect x="395" y="200" width="42" height="26" fill="#c8a070" rx="1"/>
+      <polygon points="392,202 440,202 416,185" fill="#a07840"/>
+      <!-- windows -->
+      <rect x="401" y="207" width="8" height="7" fill="#7a5a28" rx="1"/>
+      <rect x="417" y="207" width="8" height="7" fill="#7a5a28" rx="1"/>
+      <!-- door -->
+      <rect x="409" y="214" width="9" height="12" fill="#7a5a28" rx="1"/>
+    </g>
+
+    <!-- Front hill -->
+    <path d="M0,258 Q120,228 280,240 Q420,225 580,238 Q720,224 900,236 Q1040,224 1200,232 L1200,340 L0,340 Z" fill="url(#hillFront)"/>
+
+    <!-- LARGE FOREGROUND CYPRESSES — left cluster -->
+    <g>
+      <ellipse cx="42"  cy="245" rx="11" ry="55" fill="#2e5020"/>
+      <rect x="39" y="300" width="6" height="18" fill="#243d18" rx="1"/>
+      <ellipse cx="62"  cy="252" rx="9"  ry="44" fill="#335a24"/>
+      <rect x="59" y="296" width="5" height="14" fill="#243d18" rx="1"/>
+      <ellipse cx="78"  cy="258" rx="7"  ry="35" fill="#2e5020"/>
+      <rect x="75" y="293" width="5" height="12" fill="#243d18" rx="1"/>
+    </g>
+
+    <!-- LARGE FOREGROUND CYPRESSES — right cluster -->
+    <g>
+      <ellipse cx="1140" cy="242" rx="11" ry="58" fill="#2e5020"/>
+      <rect x="1137" y="300" width="6" height="18" fill="#243d18" rx="1"/>
+      <ellipse cx="1160" cy="250" rx="9"  ry="46" fill="#335a24"/>
+      <rect x="1157" y="296" width="5" height="14" fill="#243d18" rx="1"/>
+      <ellipse cx="1178" cy="256" rx="8"  ry="36" fill="#2e5020"/>
+      <rect x="1175" y="292" width="5" height="12" fill="#243d18" rx="1"/>
+    </g>
+
+    <!-- Olive trees foreground -->
+    <g>
+      <!-- Olive: wider, irregular canopy -->
+      <ellipse cx="180" cy="262" rx="22" ry="14" fill="#7a9040" opacity="0.9"/>
+      <ellipse cx="190" cy="256" rx="16" ry="10" fill="#8aa048" opacity="0.85"/>
+      <rect x="186" y="270" width="6" height="18" fill="#5a6830" rx="1"/>
+
+      <ellipse cx="320" cy="260" rx="20" ry="13" fill="#7a9040" opacity="0.9"/>
+      <ellipse cx="330" cy="254" rx="15" ry="9"  fill="#8aa048" opacity="0.85"/>
+      <rect x="326" y="268" width="5" height="16" fill="#5a6830" rx="1"/>
+
+      <ellipse cx="700" cy="258" rx="21" ry="14" fill="#7a9040" opacity="0.9"/>
+      <ellipse cx="712" cy="252" rx="16" ry="10" fill="#8aa048" opacity="0.85"/>
+      <rect x="707" y="268" width="6" height="18" fill="#5a6830" rx="1"/>
+
+      <ellipse cx="880" cy="260" rx="19" ry="12" fill="#7a9040" opacity="0.9"/>
+      <ellipse cx="890" cy="254" rx="14" ry="9"  fill="#8aa048" opacity="0.85"/>
+      <rect x="886" y="268" width="5" height="16" fill="#5a6830" rx="1"/>
+
+      <ellipse cx="1010" cy="256" rx="22" ry="13" fill="#7a9040" opacity="0.9"/>
+      <ellipse cx="1022" cy="250" rx="16" ry="10" fill="#8aa048" opacity="0.85"/>
+      <rect x="1017" y="266" width="6" height="18" fill="#5a6830" rx="1"/>
+    </g>
+
+    <!-- Ground / Terracotta soil strip -->
+    <path d="M0,300 Q200,285 400,292 Q600,282 800,290 Q1000,282 1200,288 L1200,340 L0,340 Z" fill="#c0924a" opacity="0.45"/>
+
+    <!-- Wildflower dots -->
+    <g opacity="0.7">
+      <circle cx="220" cy="295" r="3" fill="#e8c040"/>
+      <circle cx="350" cy="298" r="2.5" fill="#e06050"/>
+      <circle cx="490" cy="293" r="3" fill="#e8c040"/>
+      <circle cx="620" cy="297" r="2"   fill="#e06050"/>
+      <circle cx="760" cy="294" r="3"   fill="#e8c040"/>
+      <circle cx="920" cy="296" r="2.5" fill="#e06050"/>
+      <circle cx="1060" cy="293" r="3"  fill="#e8c040"/>
+    </g>
+
+    <!-- Soft bottom fog -->
+    <rect x="0" y="290" width="1200" height="50" fill="url(#skyGrad)" opacity="0.15"/>
+  </svg>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-tag">Entwicklungskalender</p>
+    <h1><em>Camillo</em></h1>
+    <p class="hero-born">Geboren am 26. März 2026</p>
+  </div>
+</div>
+
+<!-- AGE BANNER -->
+<div class="now-banner">
+  <p class="age-label">Heute ist Camillo</p>
+  <p class="age-display" id="ageDisplay">...</p>
+  <p class="milestone-now" id="milestoneNow">...</p>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--sage);"></div>
+      <span>Bereits erlebt</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--rust);"></div>
+      <span>Gerade jetzt</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--sand); border:1.5px solid var(--terra);"></div>
+      <span>Kommt noch</span>
+    </div>
+  </div>
+
+  <p class="section-title">Die ersten zwölf Monate</p>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="footer-note">
+    <span class="footer-quote">„Ogni bambino cresce al suo ritmo."</span>
+    <strong>Jedes Kind wächst in seinem eigenen Tempo.</strong> Diese Meilensteine sind Orientierungswerte, kein Wettbewerb. Unterschiede von einigen Wochen oder Monaten sind vollkommen normal. Das Wichtigste ist, dass Camillo sich entfaltet — auf seine ganz eigene Art. ♥
+  </div>
+
+</div>
+
+<script>
+const BIRTH = new Date('2026-03-26');
+
+const milestones = [
+  {
+    weeks:[0,2], label:'Woche 1–2', title:'Ankommen in der Welt',
+    desc:'Camillo schläft 16–18 Stunden täglich und erholt sich von der Geburt. Alle Reaktionen sind reine Reflexe: Greifen, Saugen, Schreck. In Wachmomenten erkennt er Gesichter aus etwa 20–30 cm.',
+    tags:['sinne','motorik'], tagLabels:['Sinne','Motorik']
+  },
+  {
+    weeks:[2,4], label:'Woche 3–4', title:'Erstes Heben des Kopfes',
+    desc:'In Bauchlage hebt er das Kinn kurz von der Unterlage. Er fixiert Gesichter intensiver, hält erste Blickkontakte und dreht den Kopf zur Stimme von Mama und Papa.',
+    tags:['motorik','sinne','sozial'], tagLabels:['Motorik','Sinne','Soziales']
+  },
+  {
+    weeks:[4,8], label:'Woche 5–8', title:'Das erste echte Lächeln',
+    desc:'Das bewusste soziale Lächeln erscheint — kein Reflex mehr, sondern eine echte Reaktion auf euch. Camillo gurrt und gibt erste Laute von sich. Arme und Beine bewegen sich koordinierter.',
+    tags:['sozial','sprache','motorik'], tagLabels:['Soziales','Sprache','Motorik']
+  },
+  {
+    weeks:[8,12], label:'Woche 8–12', title:'Wacher & kommunikativer',
+    desc:'Bewegungen werden flüssiger, weniger ruckartig. Er entdeckt seine Hände und führt sie zum Mund. Folgt Gegenständen mit den Augen. Lässt sich durch eure Stimmen gezielt beruhigen.',
+    tags:['motorik','sinne','kognitiv'], tagLabels:['Motorik','Sinne','Kognition']
+  },
+  {
+    weeks:[12,16], label:'Monat 3', title:'Kopf stabil, Lachen laut',
+    desc:'Hält den Kopf in Bauchlage stabil. Lacht jetzt laut und herzlich. Dreht den Kopf gezielt zur Geräuschquelle. Greift aktiv nach hingehaltenen Gegenständen und erkundet sie mit dem Mund.',
+    tags:['motorik','sozial','sinne'], tagLabels:['Motorik','Soziales','Sinne']
+  },
+  {
+    weeks:[16,20], label:'Monat 4', title:'Drehen & Greifen',
+    desc:'Dreht sich vom Bauch auf den Rücken. Greift gezielt zu und hält Gegenstände fest. Streckt sich in Richtung interessanter Dinge. Lacht viel und reagiert freudig auf bekannte Gesichter.',
+    tags:['motorik','kognitiv','sozial'], tagLabels:['Motorik','Kognition','Soziales']
+  },
+  {
+    weeks:[20,24], label:'Monat 5', title:'Mobil durch Strampeln',
+    desc:'Bewegt sich durch kräftiges Strampeln fort — morgens liegt er plötzlich am anderen Ende des Bettchens! Dreht sich in beide Richtungen. Vorsicht am Wickeltisch: Camillo ist schneller als gedacht.',
+    tags:['motorik'], tagLabels:['Motorik']
+  },
+  {
+    weeks:[24,28], label:'Monat 6', title:'Sitzen & erste Zähne',
+    desc:'Sitzt mit Unterstützung aufrecht. Häufig erscheint der erste Zahn. Greift mit der Faust, hält Objekte in beiden Händen. Bildet erste bewusste Laute — "ba", "da", "ma" tauchen auf.',
+    tags:['motorik','sprache','sinne'], tagLabels:['Motorik','Sprache','Sinne']
+  },
+  {
+    weeks:[28,36], label:'Monat 7–8', title:'Sitzen & Fremdeln',
+    desc:'Sitzt ohne Unterstützung. Beginnt zu robben oder zu drehen, um sich fortzubewegen. Erste Trennungsangst setzt ein. Versteht Körpersprache — zeigst du auf etwas, sucht er danach.',
+    tags:['motorik','sozial','kognitiv'], tagLabels:['Motorik','Soziales','Kognition']
+  },
+  {
+    weeks:[36,44], label:'Monat 9–10', title:'Krabbeln & Pinzettengriff',
+    desc:'Camillo krabbelt aktiv durch die Wohnung. Zieht sich an Möbeln hoch, macht erste Seitschritte. Meistert den Pinzettengriff (Daumen + Zeigefinger) — er greift nun ganz gezielt kleine Dinge.',
+    tags:['motorik','kognitiv'], tagLabels:['Motorik','Kognition']
+  },
+  {
+    weeks:[44,52], label:'Monat 11–12', title:'Erste Schritte & erste Wörter',
+    desc:'Versteht einfache Aufforderungen. Ruft "Mama" und "Papa" gezielt. Will beim Essen selbst mitmachen. Erste freie Schritte — der erste Geburtstag wird ein riesiger Meilenstein sein.',
+    tags:['motorik','sprache','sozial','kognitiv'], tagLabels:['Motorik','Sprache','Soziales','Kognition']
+  }
+];
+
+function getWeeksOld() {
+  return (new Date() - BIRTH) / (1000*60*60*24*7);
+}
+
+function formatAge(weeks) {
+  const days = Math.round(weeks * 7);
+  const w = Math.floor(days / 7);
+  const d = days % 7;
+  if (w === 0) return `${days} Tag${days!==1?'e':''}`;
+  if (w < 13) {
+    if (d === 0) return `${w} Woche${w!==1?'n':''}`;
+    return `${w} Woche${w!==1?'n':''} und ${d} Tag${d!==1?'e':''}`;
+  }
+  const months = Math.floor(w / 4.333);
+  const remW   = Math.round(w - months * 4.333);
+  if (remW <= 0) return `${months} Monat${months!==1?'e':''}`;
+  return `${months} Monat${months!==1?'e':''} und ${remW} Woche${remW!==1?'n':''}`;
+}
+
+function getCurrentIndex(weeks) {
+  for (let i = milestones.length-1; i >= 0; i--)
+    if (weeks >= milestones[i].weeks[0]) return i;
+  return 0;
+}
+
+const weeksOld    = getWeeksOld();
+const currentIdx  = getCurrentIndex(weeksOld);
+const current     = milestones[currentIdx];
+
+document.getElementById('ageDisplay').textContent  = formatAge(weeksOld) + ' alt';
+document.getElementById('milestoneNow').textContent = current.title + ' — ' + current.desc.split('.')[0] + '.';
+
+const tl = document.getElementById('timeline');
+milestones.forEach((m, i) => {
+  const status = i < currentIdx ? 'past' : i === currentIdx ? 'current' : 'future';
+  const statusText = status==='past' ? '✓ Erlebt' : status==='current' ? '← Gerade jetzt' : 'Kommt noch';
+  const delay = i * 55;
+  const tagHTML = m.tags.map((t,ti)=>`<span class="tag ${t}">${m.tagLabels[ti]}</span>`).join('');
+  tl.innerHTML += `
+    <div class="milestone ${status}" style="animation-delay:${delay}ms">
+      <div class="milestone-dot"></div>
+      <div class="milestone-card">
+        <div class="milestone-header">
+          <span class="milestone-age">${m.label}</span>
+          <span class="milestone-status">${statusText}</span>
+        </div>
+        <p class="milestone-title">${m.title}</p>
+        <p class="milestone-desc">${m.desc}</p>
+        <div class="milestone-tags">${tagHTML}</div>
+      </div>
+    </div>`;
+});
+</script>
+</body>
+</html>
